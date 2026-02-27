@@ -1,0 +1,173 @@
+{
+  "brand": "Vortex",
+  "version": "1.0.0",
+  "description": "Vortex Design System Color Palette",
+
+  "primaryColors": {
+    "description": "Core brand colors that define Vortex's visual identity",
+    "primaryBlue": {
+      "name": "Primary Blue",
+      "hex": "#008C96",
+      "rgb": "rgb(0, 140, 150)",
+      "usage": "Primary buttons, CTAs, links, brand accents"
+    },
+    "primaryBlack": {
+      "name": "Primary Black",
+      "hex": "#1A191D",
+      "rgb": "rgb(26, 25, 29)",
+      "usage": "Text, headings, secondary buttons, icons"
+    },
+    "primaryWhite": {
+      "name": "Primary White",
+      "hex": "#FFFFFF",
+      "rgb": "rgb(255, 255, 255)",
+      "usage": "Button text on dark backgrounds, card backgrounds"
+    },
+    "background": {
+      "name": "Background",
+      "hex": "#F9FAFB",
+      "rgb": "rgb(249, 250, 251)",
+      "usage": "Page backgrounds, section backgrounds"
+    }
+  },
+
+  "primaryColorScale": {
+    "teal": {
+      "description": "Primary teal/blue color scale - Darker Tones to Lighter Tones",
+      "900": { "hex": "#008C96", "name": "Teal 900" },
+      "800": { "hex": "#00ABB8", "name": "Teal 800" },
+      "700": { "hex": "#23BFCA", "name": "Teal 700" },
+      "600": { "hex": "#16CF0C", "name": "Teal 600" },
+      "500": { "hex": "#2FCFDA", "name": "Teal 500" },
+      "400": { "hex": "#63DBE3", "name": "Teal 400" },
+      "300": { "hex": "#80DDE2", "name": "Teal 300" },
+      "200": { "hex": "#A8EBF0", "name": "Teal 200" },
+      "100": { "hex": "#C8F3F4", "name": "Teal 100" }
+    },
+    "gray": {
+      "description": "Neutral gray scale - Darker Tones to Lighter Tones",
+      "900": { "hex": "#1A191D", "name": "Gray 900" },
+      "800": { "hex": "#4C4E52", "name": "Gray 800" },
+      "700": { "hex": "#6A6E73", "name": "Gray 700" },
+      "600": { "hex": "#7F8387", "name": "Gray 600" },
+      "500": { "hex": "#989DA3", "name": "Gray 500" },
+      "400": { "hex": "#BCC0C4", "name": "Gray 400" },
+      "300": { "hex": "#DEDF60", "name": "Gray 300" },
+      "200": { "hex": "#F5F6F7", "name": "Gray 200" },
+      "100": { "hex": "#FCFCFC", "name": "Gray 100" }
+    }
+  },
+
+  "backgrounds": {
+    "description": "Background colors for various surfaces",
+    "gray": {
+      "name": "Gray",
+      "hex": "#F3F4F6",
+      "usage": "Card backgrounds, input fields"
+    },
+    "blueLight": {
+      "name": "Blue Light",
+      "hex": "#EFF6FF",
+      "usage": "Highlighted sections, info panels"
+    },
+    "grayLight": {
+      "name": "Gray Light",
+      "hex": "#F9FAFB",
+      "usage": "Page backgrounds"
+    },
+    "backgroundWhite": {
+      "name": "Background White",
+      "hex": "#FFFFFF",
+      "usage": "Cards, modals, content areas"
+    }
+  },
+
+  "tagColors": {
+    "description": "Colors for tags, badges, and status indicators",
+    "blue": {
+      "default": { "hex": "#1650FC", "name": "Blue" },
+      "light": { "hex": "#EFF6FF", "name": "Blue Light" }
+    },
+    "green": {
+      "default": { "hex": "#00996B", "name": "Green" },
+      "light": { "hex": "#ECFDF5", "name": "Green Light" }
+    },
+    "red": {
+      "default": { "hex": "#E70008", "name": "Red" },
+      "light": { "hex": "#FEF2F2", "name": "Red Light" }
+    },
+    "orange": {
+      "default": { "hex": "#F59E0B", "name": "Orange" },
+      "light": { "hex": "#FEF3C7", "name": "Orange Light" }
+    },
+    "orange2": {
+      "default": { "hex": "#F5A900", "name": "Orange 2" },
+      "light": { "hex": "#FFF7ED", "name": "Orange Light 2" }
+    },
+    "purple": {
+      "default": { "hex": "#8B5CF6", "name": "Purple" },
+      "light": { "hex": "#EDE9FE", "name": "Purple Light" }
+    },
+    "brown": {
+      "default": { "hex": "#78350F", "name": "Brown" },
+      "light": { "hex": "#FEF3C7", "name": "Brown Light" }
+    },
+    "black": {
+      "default": { "hex": "#1F2937", "name": "Black" },
+      "light": { "hex": "#E5E7EB", "name": "Black Light" }
+    }
+  },
+
+  "accentColors": {
+    "description": "Accent colors for special use cases",
+    "criticalFlags": {
+      "name": "Critical Flags",
+      "hex": "#F87C3B",
+      "usage": "Critical alerts, important warnings"
+    },
+    "specialRequirements": {
+      "name": "Special Requirements",
+      "hex": "#FFF8E8",
+      "usage": "Special requirement highlights"
+    }
+  },
+
+  "semanticColors": {
+    "description": "Semantic colors for UI feedback",
+    "success": { "hex": "#00996B", "name": "Success" },
+    "warning": { "hex": "#F59E0B", "name": "Warning" },
+    "error": { "hex": "#E70008", "name": "Error" },
+    "info": { "hex": "#1650FC", "name": "Info" }
+  },
+
+  "usage": {
+    "buttons": {
+      "primary": {
+        "background": "#008C96",
+        "text": "#FFFFFF",
+        "hover": "#00ABB8"
+      },
+      "secondary": {
+        "background": "#1A191D",
+        "text": "#FFFFFF",
+        "hover": "#4C4E52"
+      },
+      "outline": {
+        "border": "#008C96",
+        "text": "#008C96",
+        "hover": "#008C96"
+      }
+    },
+    "text": {
+      "primary": "#1A191D",
+      "secondary": "#4C4E52",
+      "muted": "#6A6E73",
+      "inverse": "#FFFFFF"
+    },
+    "background": {
+      "page": "#F9FAFB",
+      "card": "#FFFFFF",
+      "input": "#F3F4F6"
+    }
+  }
+}

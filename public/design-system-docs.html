@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Design System - Developer Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #008C96;
+            --primary-black: #1A191D;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --info: #3B82F6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FFFFFF;
+            color: var(--primary-black);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background: var(--primary-black);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #FFFFFF;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .header-link {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .header-link.secondary {
+            color: #FFFFFF;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .header-link.secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .header-link.primary {
+            color: var(--primary-black);
+            background: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+        }
+
+        .header-link.primary:hover {
+            background: #007A83;
+        }
+
+        /* Navigation */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 65px;
+            width: 260px;
+            height: calc(100vh - 65px);
+            background: var(--gray-50);
+            border-right: 1px solid var(--gray-200);
+            padding: 24px 16px;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 24px;
+        }
+
+        .nav-section-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-500);
+            margin-bottom: 12px;
+            padding: 0 12px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 8px 12px;
+            font-size: 14px;
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 2px;
+            transition: all 0.15s ease;
+        }
+
+        .nav-item:hover {
+            background: var(--gray-200);
+            color: var(--primary-black);
+        }
+
+        .nav-item.active {
+            background: var(--primary-blue);
+            color: #FFFFFF;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-500);
+            margin-bottom: 32px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: var(--gray-600);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--gray-700);
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: var(--gray-800);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #E5E7EB;
+            line-height: 1.6;
+        }
+
+        .inline-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            background: var(--gray-100);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--primary-blue);
+        }
+
+        /* Tables */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .spec-table th {
+            text-align: left;
+            padding: 12px 16px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .spec-table td {
+            padding: 12px 16px;
+            border: 1px solid var(--gray-200);
+            vertical-align: top;
+        }
+
+        .spec-table tr:hover td {
+            background: var(--gray-50);
+        }
+
+        /* Color Swatches */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: 8px;
+        }
+
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--gray-200);
+            flex-shrink: 0;
+        }
+
+        .color-info {
+            flex: 1;
+        }
+
+        .color-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--primary-black);
+        }
+
+        .color-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+
+        /* Property Lists */
+        .property-list {
+            background: var(--gray-50);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+
+        .property-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .property-item:last-child {
+            border-bottom: none;
+        }
+
+        .property-name {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        .property-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--primary-black);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 12px;
+        }
+
+        .badge.new {
+            background: #DBEAFE;
+            color: #2563EB;
+        }
+
+        .badge.updated {
+            background: #D1FAE5;
+            color: #059669;
+        }
+
+        /* Alert Boxes */
+        .alert {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+            border-left: 4px solid;
+        }
+
+        .alert.info {
+            background: #EFF6FF;
+            border-color: #3B82F6;
+        }
+
+        .alert.warning {
+            background: #FFFBEB;
+            border-color: #F59E0B;
+        }
+
+        .alert.success {
+            background: #ECFDF5;
+            border-color: #10B981;
+        }
+
+        .alert-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .alert-text {
+            font-size: 13px;
+            color: var(--gray-700);
+        }
+
+        /* Copy Button */
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--gray-500);
+            background: transparent;
+            border: 1px solid var(--gray-300);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .copy-btn:hover {
+            background: var(--gray-100);
+            color: var(--primary-black);
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: var(--gray-200);
+            margin: 48px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">V</div>
+            Vortex Design System
+        </div>
+        <div class="header-links">
+            <a href="design-system.html" class="header-link secondary">Visual Preview</a>
+            <a href="design-system-docs.html" class="header-link primary">Documentation</a>
+        </div>
+    </header>
+
+    <nav class="sidebar">
+        <div class="nav-section">
+            <div class="nav-section-title">Foundation</div>
+            <a href="#colors" class="nav-item active">Colors</a>
+            <a href="#typography" class="nav-item">Typography</a>
+            <a href="#iconography" class="nav-item">Iconography</a>
+            <a href="#spacing" class="nav-item">Spacing</a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">Components</div>
+            <a href="#buttons" class="nav-item">Buttons</a>
+            <a href="#form-controls" class="nav-item">Form Controls</a>
+            <a href="#form-fields" class="nav-item">Form Fields</a>
+            <a href="#tags" class="nav-item">Tags</a>
+            <a href="#file-upload" class="nav-item">File Upload</a>
+            <a href="#tabs" class="nav-item">Tabs</a>
+            <a href="#sidebar" class="nav-item">Sidebar</a>
+            <a href="#cards" class="nav-item">Cards</a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">Patterns</div>
+            <a href="#data-grid" class="nav-item">Data Grid</a>
+            <a href="#notifications" class="nav-item">Notifications</a>
+            <a href="#modals" class="nav-item">Modals</a>
+            <a href="#toasts" class="nav-item">Toasts</a>
+            <a href="#dashboard" class="nav-item">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1>Vortex Design System</h1>
+        <p class="subtitle">Developer Documentation v1.0.0 | Last updated: January 2026</p>
+
+        <div class="alert info">
+            <div class="alert-title">Quick Links</div>
+            <div class="alert-text">
+                <a href="design-system.html" style="color: var(--primary-blue);">Open Visual Preview</a> |
+                <a href="colors.json" style="color: var(--primary-blue);">colors.json</a> |
+                <a href="typography.json" style="color: var(--primary-blue);">typography.json</a> |
+                <a href="iconography.json" style="color: var(--primary-blue);">iconography.json</a>
+            </div>
+        </div>
+
+        <!-- ==================== COLORS ==================== -->
+        <section id="colors">
+            <h2>Colors</h2>
+            <p>The Vortex color system provides a comprehensive palette for creating consistent, accessible interfaces.</p>
+
+            <h3>Primary Colors</h3>
+            <div class="color-grid">
+                <div class="color-item">
+                    <div class="color-swatch" style="background: #008C96;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Primary Blue</div>
+                        <div class="color-value">#008C96</div>
+                    </div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch" style="background: #1A191D;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Primary Black</div>
+                        <div class="color-value">#1A191D</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Semantic Colors</h3>
+            <div class="color-grid">
+                <div class="color-item">
+                    <div class="color-swatch" style="background: #10B981;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Success</div>
+                        <div class="color-value">#10B981</div>
+                    </div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch" style="background: #F59E0B;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Warning</div>
+                        <div class="color-value">#F59E0B</div>
+                    </div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch" style="background: #EF4444;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Error / Danger</div>
+                        <div class="color-value">#EF4444</div>
+                    </div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch" style="background: #3B82F6;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Info</div>
+                        <div class="color-value">#3B82F6</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Gray Scale</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Value</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code class="inline-code">gray-50</code></td>
+                        <td>#F9FAFB</td>
+                        <td>Background, hover states</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">gray-100</code></td>
+                        <td>#F3F4F6</td>
+                        <td>Disabled backgrounds, card backgrounds</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">gray-200</code></td>
+                        <td>#E5E7EB</td>
+                        <td>Borders, dividers</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">gray-300</code></td>
+                        <td>#D1D5DB</td>
+                        <td>Input borders (default)</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">gray-400</code></td>
+                        <td>#9CA3AF</td>
+                        <td>Placeholder text, icons (muted)</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">gray-500</code></td>
+                        <td>#6B7280</td>
+                        <td>Secondary text, labels</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">gray-600</code></td>
+                        <td>#4B5563</td>
+                        <td>Body text</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">gray-700</code></td>
+                        <td>#374151</td>
+                        <td>Primary text</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">gray-800</code></td>
+                        <td>#1F2937</td>
+                        <td>Headings</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>CSS Variables</h4>
+            <div class="code-block">
+                <code>:root {
+    --primary-blue: #008C96;
+    --primary-black: #1A191D;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --error: #EF4444;
+    --info: #3B82F6;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+}</code>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== TYPOGRAPHY ==================== -->
+        <section id="typography">
+            <h2>Typography</h2>
+            <p>The type system uses Google Sans as the primary font family with a clear hierarchy.</p>
+
+            <h3>Font Family</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Primary Font</span>
+                    <span class="property-value">Google Sans</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Fallback</span>
+                    <span class="property-value">-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif</span>
+                </div>
+            </div>
+
+            <h3>Font Weights</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Regular</span>
+                    <span class="property-value">400</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Medium</span>
+                    <span class="property-value">500</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Bold</span>
+                    <span class="property-value">700</span>
+                </div>
+            </div>
+
+            <h3>Headings</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Size</th>
+                        <th>Weight</th>
+                        <th>Line Height</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>H1</td><td>64px</td><td>Bold (700)</td><td>auto</td></tr>
+                    <tr><td>H2</td><td>56px</td><td>Bold (700)</td><td>auto</td></tr>
+                    <tr><td>H3</td><td>48px</td><td>Bold (700)</td><td>auto</td></tr>
+                    <tr><td>H4</td><td>40px</td><td>Bold (700)</td><td>auto</td></tr>
+                    <tr><td>H5</td><td>32px</td><td>Bold (700)</td><td>auto</td></tr>
+                    <tr><td>H6</td><td>24px</td><td>Bold (700)</td><td>auto</td></tr>
+                    <tr><td>H7</td><td>20px</td><td>Bold (700)</td><td>auto</td></tr>
+                    <tr><td>H8</td><td>18px</td><td>Bold (700)</td><td>auto</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Body Text</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Size</th>
+                        <th>Weight</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>body-xxl</td><td>24px</td><td>Regular (400)</td><td>Large paragraphs</td></tr>
+                    <tr><td>body-xl</td><td>20px</td><td>Regular (400)</td><td>Subheadings</td></tr>
+                    <tr><td>body-l</td><td>18px</td><td>Regular (400)</td><td>Lead text</td></tr>
+                    <tr><td>body-m</td><td>16px</td><td>Regular (400)</td><td>Default body text</td></tr>
+                    <tr><td>body-s</td><td>14px</td><td>Regular (400)</td><td>Secondary text</td></tr>
+                    <tr><td>body-xs</td><td>12px</td><td>Regular (400)</td><td>Captions, helper text</td></tr>
+                </tbody>
+            </table>
+
+            <h3>UI Typography</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Size</th>
+                        <th>Weight</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Button (Medium)</td><td>16px</td><td>Medium (500)</td></tr>
+                    <tr><td>Button (Default)</td><td>14px</td><td>Medium (500)</td></tr>
+                    <tr><td>Label</td><td>14px</td><td>Regular (400)</td></tr>
+                    <tr><td>Helper Text</td><td>12px</td><td>Regular (400)</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== ICONOGRAPHY ==================== -->
+        <section id="iconography">
+            <h2>Iconography</h2>
+            <p>Vortex uses Lucide Icons as the primary icon library.</p>
+
+            <h3>Icon Source</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Primary Library</span>
+                    <span class="property-value">Lucide Icons (MIT License)</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Default Style</span>
+                    <span class="property-value">Stroke (1.5px)</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Active State</span>
+                    <span class="property-value">Solid/Filled</span>
+                </div>
+            </div>
+
+            <h3>Icon Sizes</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Size Token</th>
+                        <th>Value</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>xs</td><td>12px</td><td>Inline with small text</td></tr>
+                    <tr><td>sm</td><td>16px</td><td>Buttons, form fields</td></tr>
+                    <tr><td>md</td><td>20px</td><td>Navigation, default</td></tr>
+                    <tr><td>lg</td><td>24px</td><td>Primary actions</td></tr>
+                    <tr><td>xl</td><td>32px</td><td>Feature icons</td></tr>
+                    <tr><td>xxl</td><td>48px</td><td>Hero sections, empty states</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Icon Colors</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>State</th>
+                        <th>Color</th>
+                        <th>Hex</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Default</td><td>Primary Black</td><td>#1A191D</td></tr>
+                    <tr><td>Muted</td><td>Gray 500</td><td>#6A6E73</td></tr>
+                    <tr><td>Primary</td><td>Primary Blue</td><td>#008C96</td></tr>
+                    <tr><td>Danger</td><td>Error</td><td>#E70008</td></tr>
+                    <tr><td>Success</td><td>Success</td><td>#00996B</td></tr>
+                    <tr><td>Warning</td><td>Warning</td><td>#F59E0B</td></tr>
+                </tbody>
+            </table>
+
+            <h4>Implementation</h4>
+            <div class="code-block">
+                <code>&lt;!-- Include Lucide Icons --&gt;
+&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;
+
+&lt;!-- Use icons with data-lucide attribute --&gt;
+&lt;i data-lucide="home"&gt;&lt;/i&gt;
+&lt;i data-lucide="settings"&gt;&lt;/i&gt;
+&lt;i data-lucide="user"&gt;&lt;/i&gt;
+
+&lt;!-- Initialize icons --&gt;
+&lt;script&gt;lucide.createIcons();&lt;/script&gt;</code>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== SPACING ==================== -->
+        <section id="spacing">
+            <h2>Spacing</h2>
+            <p>Consistent spacing creates visual rhythm and hierarchy.</p>
+
+            <h3>Spacing Scale</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Value</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>spacing-1</td><td>4px</td><td>Tight spacing, icon gaps</td></tr>
+                    <tr><td>spacing-2</td><td>8px</td><td>Small gaps, padding</td></tr>
+                    <tr><td>spacing-3</td><td>12px</td><td>Card padding, form gaps</td></tr>
+                    <tr><td>spacing-4</td><td>16px</td><td>Section padding</td></tr>
+                    <tr><td>spacing-5</td><td>20px</td><td>Component padding</td></tr>
+                    <tr><td>spacing-6</td><td>24px</td><td>Large padding</td></tr>
+                    <tr><td>spacing-8</td><td>32px</td><td>Section margins</td></tr>
+                    <tr><td>spacing-10</td><td>40px</td><td>Page sections</td></tr>
+                    <tr><td>spacing-12</td><td>48px</td><td>Large sections</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Border Radius</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Value</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>radius-sm</td><td>4px</td><td>Small elements, badges</td></tr>
+                    <tr><td>radius-md</td><td>6px</td><td>Buttons, inputs</td></tr>
+                    <tr><td>radius-lg</td><td>8px</td><td>Cards, panels</td></tr>
+                    <tr><td>radius-xl</td><td>12px</td><td>Modals, large cards</td></tr>
+                    <tr><td>radius-full</td><td>9999px</td><td>Pills, avatars</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== BUTTONS ==================== -->
+        <section id="buttons">
+            <h2>Buttons</h2>
+            <p>Buttons communicate actions users can take throughout the interface.</p>
+
+            <h3>Button Types</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Background</th>
+                        <th>Text Color</th>
+                        <th>Border</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Primary</td>
+                        <td>#008C96</td>
+                        <td>#FFFFFF</td>
+                        <td>none</td>
+                        <td>Main actions, CTAs</td>
+                    </tr>
+                    <tr>
+                        <td>Secondary</td>
+                        <td>#1A191D</td>
+                        <td>#FFFFFF</td>
+                        <td>none</td>
+                        <td>Secondary actions</td>
+                    </tr>
+                    <tr>
+                        <td>Outline Primary</td>
+                        <td>transparent</td>
+                        <td>#008C96</td>
+                        <td>1px #008C96</td>
+                        <td>Alternative primary</td>
+                    </tr>
+                    <tr>
+                        <td>Outline Secondary</td>
+                        <td>transparent</td>
+                        <td>#1A191D</td>
+                        <td>1px #1A191D</td>
+                        <td>Alternative secondary</td>
+                    </tr>
+                    <tr>
+                        <td>Tertiary Primary</td>
+                        <td>transparent</td>
+                        <td>#008C96</td>
+                        <td>none</td>
+                        <td>Text links, subtle actions</td>
+                    </tr>
+                    <tr>
+                        <td>Tertiary Secondary</td>
+                        <td>transparent</td>
+                        <td>#1A191D</td>
+                        <td>none</td>
+                        <td>Text links, subtle actions</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Button Sizes</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Size</th>
+                        <th>Height</th>
+                        <th>Padding</th>
+                        <th>Font Size</th>
+                        <th>Icon Size</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>sm</td><td>32px</td><td>8px 12px</td><td>12px</td><td>14px</td></tr>
+                    <tr><td>md</td><td>40px</td><td>10px 16px</td><td>14px</td><td>16px</td></tr>
+                    <tr><td>lg</td><td>48px</td><td>12px 20px</td><td>16px</td><td>18px</td></tr>
+                    <tr><td>xl</td><td>56px</td><td>14px 24px</td><td>18px</td><td>20px</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Button States</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>State</th>
+                        <th>Primary BG</th>
+                        <th>Changes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Default</td><td>#008C96</td><td>-</td></tr>
+                    <tr><td>Hover</td><td>#007A83</td><td>Darken 10%</td></tr>
+                    <tr><td>Disabled</td><td>#E5E7EB</td><td>opacity: 0.6, cursor: not-allowed</td></tr>
+                </tbody>
+            </table>
+
+            <h4>CSS Classes</h4>
+            <div class="code-block">
+                <code>.btn { /* Base button styles */ }
+.btn-primary { background: #008C96; color: #FFFFFF; }
+.btn-secondary { background: #1A191D; color: #FFFFFF; }
+.btn-outline-primary { border: 1px solid #008C96; color: #008C96; }
+.btn-outline-secondary { border: 1px solid #1A191D; color: #1A191D; }
+.btn-tertiary-primary { color: #008C96; }
+.btn-tertiary-secondary { color: #1A191D; }
+
+.btn-sm { height: 32px; padding: 8px 12px; font-size: 12px; }
+.btn-md { height: 40px; padding: 10px 16px; font-size: 14px; }
+.btn-lg { height: 48px; padding: 12px 20px; font-size: 16px; }
+.btn-xl { height: 56px; padding: 14px 24px; font-size: 18px; }</code>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== FORM CONTROLS ==================== -->
+        <section id="form-controls">
+            <h2>Form Controls</h2>
+            <p>Checkbox, radio buttons, and toggle switches for user selections.</p>
+
+            <h3>Checkbox</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Size</span>
+                    <span class="property-value">18px x 18px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">4px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border (Default)</span>
+                    <span class="property-value">2px solid #D1D5DB</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border (Checked)</span>
+                    <span class="property-value">2px solid #008C96</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Background (Checked)</span>
+                    <span class="property-value">#008C96</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Check Mark</span>
+                    <span class="property-value">#FFFFFF</span>
+                </div>
+            </div>
+
+            <h3>Radio Button</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Size</span>
+                    <span class="property-value">18px x 18px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">50% (circle)</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Inner Dot Size</span>
+                    <span class="property-value">8px x 8px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Inner Dot Color</span>
+                    <span class="property-value">#008C96</span>
+                </div>
+            </div>
+
+            <h3>Toggle Switch</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Track Size</span>
+                    <span class="property-value">44px x 24px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Knob Size</span>
+                    <span class="property-value">20px x 20px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Track (Off)</span>
+                    <span class="property-value">#D1D5DB</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Track (On)</span>
+                    <span class="property-value">#008C96</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Knob Color</span>
+                    <span class="property-value">#FFFFFF</span>
+                </div>
+            </div>
+
+            <h3>States</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>State</th>
+                        <th>Border</th>
+                        <th>Background</th>
+                        <th>Other</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Default</td><td>#D1D5DB</td><td>transparent</td><td>-</td></tr>
+                    <tr><td>Hover</td><td>#9CA3AF</td><td>transparent</td><td>-</td></tr>
+                    <tr><td>Checked</td><td>#008C96</td><td>#008C96</td><td>Show check/dot</td></tr>
+                    <tr><td>Disabled</td><td>#E5E7EB</td><td>#F3F4F6</td><td>opacity: 0.6</td></tr>
+                    <tr><td>Indeterminate</td><td>#008C96</td><td>#008C96</td><td>Show dash line</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== FORM FIELDS ==================== -->
+        <section id="form-fields">
+            <h2>Form Fields</h2>
+            <p>Input fields, dropdowns, and text areas for data entry.</p>
+
+            <h3>Text Input</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Height</span>
+                    <span class="property-value">46px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Padding</span>
+                    <span class="property-value">12px 14px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">8px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Font Size</span>
+                    <span class="property-value">14px</span>
+                </div>
+            </div>
+
+            <h3>Input States</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>State</th>
+                        <th>Border</th>
+                        <th>Background</th>
+                        <th>Shadow</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Default</td><td>1px #D1D5DB</td><td>#FFFFFF</td><td>none</td></tr>
+                    <tr><td>Hover</td><td>1px #9CA3AF</td><td>#FFFFFF</td><td>none</td></tr>
+                    <tr><td>Focus</td><td>1px #008C96</td><td>#FFFFFF</td><td>0 0 0 3px rgba(0,140,150,0.1)</td></tr>
+                    <tr><td>Disabled</td><td>1px #E5E7EB</td><td>#F3F4F6</td><td>none</td></tr>
+                    <tr><td>Error</td><td>1px #E70008</td><td>#FFFFFF</td><td>0 0 0 3px rgba(231,0,8,0.1)</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Label & Helper Text</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Font Size</th>
+                        <th>Weight</th>
+                        <th>Color</th>
+                        <th>Spacing</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Label</td><td>14px</td><td>Medium (500)</td><td>#1A191D</td><td>mb: 6px</td></tr>
+                    <tr><td>Required (*)</td><td>14px</td><td>Medium (500)</td><td>#E70008</td><td>ml: 2px</td></tr>
+                    <tr><td>Helper Text</td><td>12px</td><td>Regular (400)</td><td>#6B7280</td><td>mt: 4px</td></tr>
+                    <tr><td>Error Text</td><td>12px</td><td>Regular (400)</td><td>#E70008</td><td>mt: 4px</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Dropdown / Select</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Dropdown Icon</span>
+                    <span class="property-value">chevron-down (16px)</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Option Padding</span>
+                    <span class="property-value">10px 14px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Option Hover BG</span>
+                    <span class="property-value">#F3F4F6</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Selected Option BG</span>
+                    <span class="property-value">#E0F2F1</span>
+                </div>
+            </div>
+
+            <h3>Textarea</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Min Height</span>
+                    <span class="property-value">100px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Padding</span>
+                    <span class="property-value">12px 14px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Resize</span>
+                    <span class="property-value">vertical</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== TAGS ==================== -->
+        <section id="tags">
+            <h2>Tags</h2>
+            <p>Tags are used to label, categorize, or indicate status of items.</p>
+
+            <h3>Status Tags</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Background</th>
+                        <th>Text Color</th>
+                        <th>Dot Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>In Progress</td><td>#DBEAFE</td><td>#2563EB</td><td>#2563EB</td></tr>
+                    <tr><td>Complete</td><td>#D1FAE5</td><td>#059669</td><td>#059669</td></tr>
+                    <tr><td>Won</td><td>#D1FAE5</td><td>#059669</td><td>#059669</td></tr>
+                    <tr><td>On Hold</td><td>#FEF3C7</td><td>#D97706</td><td>#D97706</td></tr>
+                    <tr><td>Lost</td><td>#FEE2E2</td><td>#DC2626</td><td>#DC2626</td></tr>
+                    <tr><td>Waiting on Customer</td><td>#E0E7FF</td><td>#4F46E5</td><td>#4F46E5</td></tr>
+                    <tr><td>Needs Price</td><td>#FCE7F3</td><td>#DB2777</td><td>#DB2777</td></tr>
+                    <tr><td>Check Pricing</td><td>#FFEDD5</td><td>#EA580C</td><td>#EA580C</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Role Tags</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Background</span>
+                    <span class="property-value">#F3F4F6</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Text Color</span>
+                    <span class="property-value">#374151</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">6px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Padding</span>
+                    <span class="property-value">4px 10px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Font Size</span>
+                    <span class="property-value">12px</span>
+                </div>
+            </div>
+
+            <h3>Customer Type Tags</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Background</th>
+                        <th>Text Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Retail</td><td>#E0F2F1</td><td>#008C96</td></tr>
+                    <tr><td>Distributor</td><td>#EDE9FE</td><td>#7C3AED</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Tag Specifications</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Height</span>
+                    <span class="property-value">24px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Padding</span>
+                    <span class="property-value">4px 10px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">12px (pill)</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Font Size</span>
+                    <span class="property-value">12px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Font Weight</span>
+                    <span class="property-value">500</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Dot Size</span>
+                    <span class="property-value">6px x 6px</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== FILE UPLOAD ==================== -->
+        <section id="file-upload">
+            <h2>File Upload</h2>
+            <p>Components for uploading files with drag-and-drop support.</p>
+
+            <h3>Upload Zone</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Border</span>
+                    <span class="property-value">2px dashed #D1D5DB</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">12px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Padding</span>
+                    <span class="property-value">40px 24px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Background</span>
+                    <span class="property-value">#FFFFFF</span>
+                </div>
+            </div>
+
+            <h3>Upload Zone States</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>State</th>
+                        <th>Border</th>
+                        <th>Background</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Default</td><td>2px dashed #D1D5DB</td><td>#FFFFFF</td></tr>
+                    <tr><td>Hover</td><td>2px dashed #008C96</td><td>#F9FAFB</td></tr>
+                    <tr><td>Dragging</td><td>2px solid #008C96</td><td>#E0F2F1</td></tr>
+                    <tr><td>Disabled</td><td>2px dashed #E5E7EB</td><td>#F3F4F6</td></tr>
+                </tbody>
+            </table>
+
+            <h3>File Type Badges</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Background</th>
+                        <th>Text Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>PDF</td><td>#FEE2E2</td><td>#DC2626</td></tr>
+                    <tr><td>XLS/XLSX</td><td>#D1FAE5</td><td>#059669</td></tr>
+                    <tr><td>DOC/DOCX</td><td>#DBEAFE</td><td>#2563EB</td></tr>
+                    <tr><td>IMG (PNG, JPG)</td><td>#DBEAFE</td><td>#2563EB</td></tr>
+                    <tr><td>DWG</td><td>#FEF3C7</td><td>#D97706</td></tr>
+                    <tr><td>Error</td><td>#FEE2E2</td><td>#DC2626</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Progress Bar</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Height</span>
+                    <span class="property-value">6px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Background (Track)</span>
+                    <span class="property-value">#E5E7EB</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Background (Fill)</span>
+                    <span class="property-value">#008C96</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">3px</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== DATA GRID ==================== -->
+        <section id="data-grid">
+            <h2>Data Grid / Specification Table</h2>
+            <p>Tables with expandable rows, pagination, and status indicators.</p>
+
+            <h3>Table Structure</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Header BG</span>
+                    <span class="property-value">#F9FAFB</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Header Font</span>
+                    <span class="property-value">12px, 600, uppercase</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Cell Padding</span>
+                    <span class="property-value">14px 16px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Row Hover BG</span>
+                    <span class="property-value">#F9FAFB</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border</span>
+                    <span class="property-value">1px solid #E5E7EB</span>
+                </div>
+            </div>
+
+            <h3>Status Badges</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Background</th>
+                        <th>Text Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Clear</td><td>#D1FAE5</td><td>#059669</td></tr>
+                    <tr><td>Critical</td><td>#FEE2E2</td><td>#DC2626</td></tr>
+                    <tr><td>Warning</td><td>#FEF3C7</td><td>#D97706</td></tr>
+                    <tr><td>Active</td><td>#DBEAFE</td><td>#2563EB</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Pagination</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Button Size</span>
+                    <span class="property-value">32px height</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Button Padding</span>
+                    <span class="property-value">0 8px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Active BG</span>
+                    <span class="property-value">#008C96</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Active Text</span>
+                    <span class="property-value">#FFFFFF</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">6px</span>
+                </div>
+            </div>
+
+            <h3>Expanded Row</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Background</span>
+                    <span class="property-value">#F9FAFB</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Content Padding</span>
+                    <span class="property-value">20px 16px 20px 56px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Specs Card BG</span>
+                    <span class="property-value">#FFFFFF</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Specs Card Border</span>
+                    <span class="property-value">1px solid #E5E7EB</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== NOTIFICATIONS ==================== -->
+        <section id="notifications">
+            <h2>Notification Panel</h2>
+            <p>Side panel for displaying notifications with read/unread states.</p>
+
+            <h3>Panel Structure</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Width</span>
+                    <span class="property-value">380px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Position</span>
+                    <span class="property-value">fixed, right: 0</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Shadow</span>
+                    <span class="property-value">-4px 0 24px rgba(0,0,0,0.12)</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Z-index</span>
+                    <span class="property-value">1000</span>
+                </div>
+            </div>
+
+            <h3>Notification Card States</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>State</th>
+                        <th>Background</th>
+                        <th>Border</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Read</td><td>#FFFFFF</td><td>1px solid #E5E7EB</td></tr>
+                    <tr><td>Unread</td><td>#EFF6FF</td><td>1px solid #BFDBFE</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Notification Types</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Icon</th>
+                        <th>Icon Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>New Comment</td><td>message-square</td><td>#008C96</td></tr>
+                    <tr><td>Extraction Activity</td><td>file-text</td><td>#8B5CF6</td></tr>
+                    <tr><td>Critical Flag</td><td>alert-triangle</td><td>#DC2626</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Unread Indicator</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Size</span>
+                    <span class="property-value">8px x 8px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Color</span>
+                    <span class="property-value">#3B82F6</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">50%</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== MODALS ==================== -->
+        <section id="modals">
+            <h2>Modals / Popups</h2>
+            <p>Dialog windows for forms, confirmations, and detailed information.</p>
+
+            <h3>Modal Structure</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Max Width</span>
+                    <span class="property-value">420px (default), 480px (audit)</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">12px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Shadow</span>
+                    <span class="property-value">0 20px 40px rgba(0,0,0,0.15)</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Overlay BG</span>
+                    <span class="property-value">rgba(0,0,0,0.5)</span>
+                </div>
+            </div>
+
+            <h3>Modal Sections</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Section</th>
+                        <th>Padding</th>
+                        <th>Border</th>
+                        <th>Background</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Header</td><td>16px 20px</td><td>bottom: 1px #E5E7EB</td><td>#FFFFFF</td></tr>
+                    <tr><td>Body</td><td>20px</td><td>none</td><td>#FFFFFF</td></tr>
+                    <tr><td>Footer</td><td>16px 20px</td><td>top: 1px #E5E7EB</td><td>#F9FAFB</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Strategic Audit Sections</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Section</th>
+                        <th>Background</th>
+                        <th>Icon Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Finding</td><td>#E0F2F1</td><td>#008C96</td></tr>
+                    <tr><td>Evidence</td><td>#DBEAFE</td><td>#2563EB</td></tr>
+                    <tr><td>Impact</td><td>#EDE9FE</td><td>#7C3AED</td></tr>
+                    <tr><td>Recommendation</td><td>#FFFBEB</td><td>#F59E0B</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== TOASTS ==================== -->
+        <section id="toasts">
+            <h2>Toast Notifications</h2>
+            <p>Brief messages that appear temporarily to provide feedback.</p>
+
+            <h3>Toast Structure</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Max Width</span>
+                    <span class="property-value">360px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Padding</span>
+                    <span class="property-value">14px 16px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">8px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Shadow</span>
+                    <span class="property-value">0 4px 12px rgba(0,0,0,0.15)</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Left Border</span>
+                    <span class="property-value">4px solid</span>
+                </div>
+            </div>
+
+            <h3>Toast Variants</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Border Color</th>
+                        <th>Icon BG</th>
+                        <th>Icon Color</th>
+                        <th>Icon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Success</td><td>#10B981</td><td>#D1FAE5</td><td>#059669</td><td>check-circle</td></tr>
+                    <tr><td>Warning</td><td>#F59E0B</td><td>#FEF3C7</td><td>#D97706</td><td>alert-triangle</td></tr>
+                    <tr><td>Error</td><td>#EF4444</td><td>#FEE2E2</td><td>#DC2626</td><td>alert-triangle</td></tr>
+                    <tr><td>Info</td><td>#3B82F6</td><td>#DBEAFE</td><td>#2563EB</td><td>info</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ==================== DASHBOARD ==================== -->
+        <section id="dashboard">
+            <h2>Dashboard Elements</h2>
+            <p>Metrics cards, charts, and data visualization components.</p>
+
+            <h3>Metric Card</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Padding</span>
+                    <span class="property-value">20px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border Radius</span>
+                    <span class="property-value">12px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Border</span>
+                    <span class="property-value">1px solid #E5E7EB</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Hover Shadow</span>
+                    <span class="property-value">0 4px 12px rgba(0,0,0,0.08)</span>
+                </div>
+            </div>
+
+            <h3>Metric Icon Colors</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Background</th>
+                        <th>Icon Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Default (Teal)</td><td>#E0F2F1</td><td>#008C96</td></tr>
+                    <tr><td>Blue</td><td>#DBEAFE</td><td>#2563EB</td></tr>
+                    <tr><td>Purple</td><td>#EDE9FE</td><td>#7C3AED</td></tr>
+                    <tr><td>Orange</td><td>#FEF3C7</td><td>#D97706</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Trend Indicators</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Direction</th>
+                        <th>Color</th>
+                        <th>Icon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Up (Positive)</td><td>#059669</td><td>trending-up</td></tr>
+                    <tr><td>Down (Negative)</td><td>#DC2626</td><td>trending-down</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Donut Chart</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Size</span>
+                    <span class="property-value">160px x 160px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Stroke Width</span>
+                    <span class="property-value">32px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Center Value Size</span>
+                    <span class="property-value">24px, Bold</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Center Label Size</span>
+                    <span class="property-value">12px</span>
+                </div>
+            </div>
+
+            <h3>Chart Colors</h3>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Hex</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Teal</td><td>#008C96</td><td>Primary data</td></tr>
+                    <tr><td>Blue</td><td>#3B82F6</td><td>Secondary data</td></tr>
+                    <tr><td>Green</td><td>#10B981</td><td>Positive/Success</td></tr>
+                    <tr><td>Yellow</td><td>#F59E0B</td><td>Warning/Pending</td></tr>
+                    <tr><td>Red</td><td>#EF4444</td><td>Negative/Lost</td></tr>
+                    <tr><td>Purple</td><td>#8B5CF6</td><td>Tertiary data</td></tr>
+                    <tr><td>Gray</td><td>#9CA3AF</td><td>Inactive/Other</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Time Filter</h3>
+            <div class="property-list">
+                <div class="property-item">
+                    <span class="property-name">Container BG</span>
+                    <span class="property-value">#F3F4F6</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Container Padding</span>
+                    <span class="property-value">4px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Button Padding</span>
+                    <span class="property-value">6px 12px</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Active Button BG</span>
+                    <span class="property-value">#FFFFFF</span>
+                </div>
+                <div class="property-item">
+                    <span class="property-name">Active Shadow</span>
+                    <span class="property-value">0 1px 3px rgba(0,0,0,0.1)</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section>
+            <h2>Resources</h2>
+            <p>Additional files and links for implementation.</p>
+
+            <h3>JSON Configuration Files</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 8px 0;"><a href="colors.json" style="color: var(--primary-blue);">colors.json</a> - Complete color palette definitions</li>
+                <li style="padding: 8px 0;"><a href="typography.json" style="color: var(--primary-blue);">typography.json</a> - Typography scale and font specifications</li>
+                <li style="padding: 8px 0;"><a href="iconography.json" style="color: var(--primary-blue);">iconography.json</a> - Icon categories and usage guidelines</li>
+            </ul>
+
+            <h3>External Dependencies</h3>
+            <div class="code-block">
+                <code>&lt;!-- Google Sans Font --&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"&gt;
+
+&lt;!-- Lucide Icons --&gt;
+&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</code>
+            </div>
+        </section>
+
+        <div style="margin-top: 64px; padding: 24px; background: var(--gray-50); border-radius: 12px; text-align: center;">
+            <p style="margin-bottom: 8px; color: var(--gray-500);">Vortex Design System v1.0.0</p>
+            <p style="color: var(--gray-400); font-size: 13px;">For visual preview, open <a href="design-system.html" style="color: var(--primary-blue);">design-system.html</a></p>
+        </div>
+    </main>
+</body>
+</html>

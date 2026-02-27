@@ -1,0 +1,158 @@
+{
+  "brand": "Vortex",
+  "version": "1.0.0",
+  "description": "Vortex Design System Typography",
+
+  "fontFamily": {
+    "primary": "Google Sans",
+    "fallback": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+  },
+
+  "fontWeights": {
+    "regular": 400,
+    "medium": 500,
+    "bold": 700
+  },
+
+  "headings": {
+    "h1": {
+      "fontSize": "64px",
+      "lineHeight": "auto",
+      "fontWeight": "Bold"
+    },
+    "h2": {
+      "fontSize": "56px",
+      "lineHeight": "auto",
+      "fontWeight": "Bold"
+    },
+    "h3": {
+      "fontSize": "48px",
+      "lineHeight": "auto",
+      "fontWeight": "Bold"
+    },
+    "h4": {
+      "fontSize": "40px",
+      "lineHeight": "auto",
+      "fontWeight": "Bold"
+    },
+    "h5": {
+      "fontSize": "32px",
+      "lineHeight": "auto",
+      "fontWeight": "Bold"
+    },
+    "h6": {
+      "fontSize": "24px",
+      "lineHeight": "auto",
+      "fontWeight": "Bold"
+    },
+    "h7": {
+      "fontSize": "20px",
+      "lineHeight": "auto",
+      "fontWeight": "Bold"
+    },
+    "h8": {
+      "fontSize": "18px",
+      "lineHeight": "auto",
+      "fontWeight": "Bold"
+    }
+  },
+
+  "subHeadings": {
+    "subHeading1": {
+      "fontSize": "64px",
+      "lineHeight": "auto",
+      "fontWeight": "Medium"
+    },
+    "subHeading2": {
+      "fontSize": "56px",
+      "lineHeight": "auto",
+      "fontWeight": "Medium"
+    },
+    "subHeading3": {
+      "fontSize": "48px",
+      "lineHeight": "auto",
+      "fontWeight": "Medium"
+    },
+    "subHeading4": {
+      "fontSize": "40px",
+      "lineHeight": "auto",
+      "fontWeight": "Medium"
+    },
+    "subHeading5": {
+      "fontSize": "32px",
+      "lineHeight": "auto",
+      "fontWeight": "Medium"
+    },
+    "subHeading6": {
+      "fontSize": "24px",
+      "lineHeight": "auto",
+      "fontWeight": "Medium"
+    },
+    "subHeading7": {
+      "fontSize": "20px",
+      "lineHeight": "auto",
+      "fontWeight": "Medium"
+    },
+    "subHeading8": {
+      "fontSize": "18px",
+      "lineHeight": "auto",
+      "fontWeight": "Medium"
+    }
+  },
+
+  "body": {
+    "bodyXXL": {
+      "fontSize": "24px",
+      "lineHeight": "auto",
+      "fontWeight": "Regular"
+    },
+    "bodyXL": {
+      "fontSize": "20px",
+      "lineHeight": "auto",
+      "fontWeight": "Regular"
+    },
+    "bodyL": {
+      "fontSize": "18px",
+      "lineHeight": "auto",
+      "fontWeight": "Regular"
+    },
+    "bodyM": {
+      "fontSize": "16px",
+      "lineHeight": "auto",
+      "fontWeight": "Regular"
+    },
+    "bodyS": {
+      "fontSize": "14px",
+      "lineHeight": "auto",
+      "fontWeight": "Regular"
+    },
+    "bodyXS": {
+      "fontSize": "12px",
+      "lineHeight": "auto",
+      "fontWeight": "Regular"
+    }
+  },
+
+  "ui": {
+    "buttonM": {
+      "fontSize": "16px",
+      "lineHeight": "auto",
+      "fontWeight": "Medium"
+    },
+    "button": {
+      "fontSize": "14px",
+      "lineHeight": "auto",
+      "fontWeight": "Medium"
+    },
+    "label": {
+      "fontSize": "14px",
+      "lineHeight": "22",
+      "fontWeight": "Regular"
+    },
+    "helperText": {
+      "fontSize": "12px",
+      "lineHeight": "auto",
+      "fontWeight": "Regular"
+    }
+  }
+}

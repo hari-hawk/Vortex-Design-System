@@ -1,0 +1,86 @@
+{
+  "brand": "Vortex",
+  "version": "1.0.0",
+  "description": "Vortex Design System Iconography",
+
+  "iconStyles": {
+    "stroke": {
+      "name": "Stroke/Outline",
+      "strokeWidth": "1.5px",
+      "description": "Default style for most UI elements, navigation, and interactive components"
+    },
+    "solid": {
+      "name": "Solid/Filled",
+      "description": "Used for active states, selected items, and emphasis"
+    }
+  },
+
+  "iconSizes": {
+    "xs": "12px",
+    "sm": "16px",
+    "md": "20px",
+    "lg": "24px",
+    "xl": "32px",
+    "xxl": "48px"
+  },
+
+  "iconCategories": {
+    "navigation": [
+      "arrow-down", "arrow-up", "arrow-left", "arrow-right",
+      "chevron-down", "chevron-up", "chevron-left", "chevron-right",
+      "menu", "close", "home", "back", "forward"
+    ],
+    "actions": [
+      "add", "remove", "edit", "delete", "save", "copy", "paste",
+      "share", "download", "upload", "export", "import", "refresh",
+      "search", "filter", "sort", "zoom-in", "zoom-out", "maximize", "minimize"
+    ],
+    "communication": [
+      "chat", "message", "email", "notification", "bell", "phone", "video"
+    ],
+    "content": [
+      "document", "file", "folder", "image", "camera", "attachment",
+      "link", "calendar", "clock", "task", "note"
+    ],
+    "user": [
+      "user", "users", "user-add", "user-remove", "admin", "settings", "profile"
+    ],
+    "status": [
+      "check", "checkmark", "warning", "danger", "info", "success", "error"
+    ],
+    "data": [
+      "chart", "analytics", "dollar", "estimates", "price", "activity"
+    ],
+    "misc": [
+      "eye", "eye-off", "lock", "unlock", "star", "heart", "flag", "bookmark"
+    ]
+  },
+
+  "iconSources": {
+    "primary": "Lucide Icons (MIT License)",
+    "secondary": [
+      "Heroicons",
+      "Feather Icons",
+      "Phosphor Icons"
+    ],
+    "references": [
+      "Icons8",
+      "Flaticon",
+      "Noun Project"
+    ]
+  },
+
+  "usage": {
+    "defaultSize": "24px",
+    "defaultStyle": "stroke",
+    "activeState": "solid",
+    "color": {
+      "default": "#1A191D",
+      "muted": "#6A6E73",
+      "primary": "#008C96",
+      "danger": "#E70008",
+      "success": "#00996B",
+      "warning": "#F59E0B"
+    }
+  }
+}
